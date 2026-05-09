@@ -1,0 +1,124 @@
+#work {
+  background: var(--black);
+  overflow: hidden;
+}
+
+.work-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.work-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--mid);
+  cursor: none;
+}
+
+.work-card-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.work-card:hover .work-card-bg { transform: scale(1.05); }
+
+.work-card-bg-1 { background: linear-gradient(135deg, #1a0005 0%, #330010 50%, #ff1637 100%); }
+.work-card-bg-2 { background: linear-gradient(135deg, #000 0%, #1a1a1a 60%, #333 100%); }
+.work-card-bg-3 { background: linear-gradient(135deg, #0a0a00 0%, #1a1800 60%, #333300 100%); }
+.work-card-bg-4 { background: linear-gradient(135deg, #00051a 0%, #001033 60%, #0015ff20 100%); }
+.work-card-bg-5 { background: linear-gradient(135deg, #1a0010 0%, #330020 50%, #ff1690 100%); }
+
+.work-card-content {
+  position: absolute;
+  inset: 0;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.work-tag {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 14px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.work-info {
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.work-card:hover .work-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--white);
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.work-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.work-arrow {
+  position: absolute;
+  bottom: 36px;
+  right: 36px;
+  width: 44px;
+  height: 44px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(10px, 10px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.work-card:hover .work-arrow {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+.work-card-large {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+}
+
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: 1fr 1fr; }
+  .work-card-large { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .work-card-large { grid-column: span 1; aspect-ratio: 4/5; }
+}
